@@ -1,11 +1,4 @@
-// Cuquilleta · dades del joc: llavors, peixos, receptes, mobles i personatges
-export const LLAVORS = {
-  enciam: { nom: 'Enciam', dies: 2, color: 0x7fc94a, icona: '🥬' },
-  tomaquet: { nom: 'Tomàquet', dies: 3, color: 0xe5483b, icona: '🍅' },
-  pastanaga: { nom: 'Pastanaga', dies: 3, color: 0xf28c28, icona: '🥕' },
-  carbassa: { nom: 'Carbassa', dies: 4, color: 0xf0a030, icona: '🎃' },
-};
-
+// Cuquilleta · dades del joc: peixos, receptes, mobles i personatges
 // quins peixos piquen segons l'estació i si és de dia o de nit
 export const PEIXOS = [
   { id: 'carpa', nom: 'Carpa', icona: '🐟', quan: () => true, pes: 5 },
@@ -17,13 +10,14 @@ export const PEIXOS = [
   { id: 'bota', nom: 'Una bota vella', icona: '🥾', quan: () => true, pes: 1, brossa: true },
 ];
 
+// receptes: només amb el que dona el riu. «peix» vol dir qualsevol peix; si no, un peix concret
 export const RECEPTES = [
   { id: 'brasa', nom: 'Peix a la brasa', icona: '🍢', cal: { peix: 1 } },
-  { id: 'amanida', nom: 'Amanida de l’hort', icona: '🥗', cal: { enciam: 1, tomaquet: 1 } },
-  { id: 'crema', nom: 'Crema de carbassa', icona: '🥣', cal: { carbassa: 1 } },
-  { id: 'forn', nom: 'Pastanagues al forn', icona: '🥕', cal: { pastanaga: 2 } },
-  { id: 'suquet', nom: 'Suquet de riu', icona: '🍲', cal: { peix: 2, tomaquet: 1 } },
-  { id: 'pa', nom: 'Pa amb tomàquet', icona: '🍞', cal: { tomaquet: 1 } },
+  { id: 'suquet', nom: 'Suquet de riu', icona: '🍲', cal: { peix: 2 } },
+  { id: 'truita', nom: 'Truita de riu al forn', icona: '🐟', cal: { truita: 1 } },
+  { id: 'crancs', nom: 'Crancs amb salsa', icona: '🦀', cal: { cranc: 1 } },
+  { id: 'anguila', nom: 'Anguila amb all', icona: '🍳', cal: { anguila: 1 } },
+  { id: 'daurat', nom: 'Peix daurat amb herbes', icona: '✨', cal: { llucet: 1 } },
 ];
 
 // mobles: mida en caselles (amplada x fons) i color
@@ -56,12 +50,12 @@ export const PERSONATGES = {
   },
   llana: {
     nom: 'La Llana', cos: 0x74453a, banyes: 0x6f6a69, llana: 0xf7f4ee, tipus: 'llana',
-    frases: ['Aquest matí he fet pònting a les Maldives. Després he pensat: i si el riu també pensa?', 'Una illa tan petita i tanta calma… Això és filosofia pura.', 'En Meh no s’ha volgut llevar fins que li he dit que hi havia creps amb xarop.', 'Saps que l’aigua del riu mai no és la mateixa? Jo tampoc ho sóc després de dinar.', 'Ets la persona més tranquil·la que conec. Bé, després d’una pedra.'],
+    frases: ['Aquest matí he fet pònting a les Maldives. Després he pensat: i si el riu també pensa?', 'Una roca tan petita i tanta calma… Això és filosofia pura.', 'En Meh no s’ha volgut llevar fins que li he dit que hi havia creps amb xarop.', 'Saps que l’aigua del riu mai no és la mateixa? Jo tampoc ho sóc després de dinar.', 'Ets la persona més tranquil·la que conec. Bé, després d’una pedra.'],
     gracies: 'Oh, quin plat! Ja sé que m’engreixarà, però la vida és curta i la panxa, llarga.', adeu: 'Me’n vaig a pensar a la barca. Fins aviat!',
   },
   tano: {
     nom: 'En Tano', cos: 0xa3896b, tipus: 'tano',
-    frases: ['He vingut cavant un túnel per sota del riu. Bé, no. He vingut en barca.', 'Aquesta illa té bona terra per fer túnels. Però no et preocupis, no tocaré l’hort.', 'Tens xocolata? No? No passa res. Bé, una mica sí.', 'Diuen que no dormo mai. És mentida: dormo amb els ulls oberts.'],
+    frases: ['He vingut cavant un túnel per sota del riu. Bé, no. He vingut en barca.', 'Aquesta roca és massa dura per fer-hi túnels. Ho he provat. Una mica.', 'Tens xocolata? No? No passa res. Bé, una mica sí.', 'Diuen que no dormo mai. És mentida: dormo amb els ulls oberts.'],
     gracies: 'Boníssim! Ara tinc forces per cavar tres túnels seguits.', adeu: 'Me’n torno al meu túnel. Adéu!',
   },
   rocky: {
@@ -71,12 +65,12 @@ export const PERSONATGES = {
   },
   lola: {
     nom: 'La Lola', cos: 0xf08fb7, tipus: 'lola',
-    frases: ['Has vist que l’aigua és molt freda? I si et refredes? Tens mantes?', 'He vist un vídeo d’un ocell que feia «piu». Era preciós.', 'Juguem a una cursa fins a la costa? Bé, ja sé que guanyaré.', 'Em preocupa que la teva caseta sigui tan petita. Hi caps bé?'],
+    frases: ['Has vist que l’aigua és molt freda? I si et refredes? Tens mantes?', 'He vist un vídeo d’un ocell que feia «piu». Era preciós.', 'Obres la porta i ja hi ha el riu! I si caus a l’aigua? Saps nedar?', 'Em preocupa que la teva caseta sigui tan petita. Hi caps bé?'],
     gracies: 'Que bo! Però segur que no tens gana tu? Vols que te’n deixi?', adeu: 'Adéu! I abriga’t, eh!',
   },
   dolcet: {
     nom: 'En Dolçet', cos: 0xe5483b, tipus: 'dolcet',
-    frases: ['He vingut a veure què cuines. Jo avui he fet un pastís de nou pisos.', 'El secret de tot és la mantega. I la nata. I el sucre. I més mantega.', 'Aquesta illa faria una pastisseria preciosa.', 'Si mai vols aprendre a fer creps, ja saps on trobar-me: a la muntanya Dolçuda.'],
+    frases: ['He vingut a veure què cuines. Jo avui he fet un pastís de nou pisos.', 'El secret de tot és la mantega. I la nata. I el sucre. I més mantega.', 'Aquesta caseta faria una pastisseria preciosa. Petita, però preciosa.', 'Si mai vols aprendre a fer creps, ja saps on trobar-me: a la muntanya Dolçuda.'],
     gracies: 'Oh! Això sí que és cuina de veritat! Ets tot un xef.', adeu: 'Me’n vaig, que tinc un forn encès. Adéu!',
   },
 };

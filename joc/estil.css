@@ -28,3 +28,4 @@ section h3 { margin: 14px 0 6px; font-size: 16px; font-weight: 600; } .ajuda { p
 #toast { position: fixed; left: 50%; top: 92px; transform: translate(-50%, 0) scale(.9); opacity: 0; background: rgba(58, 46, 38, .9); color: #fff; padding: 12px 18px; border-radius: 16px; font-size: 17px; text-align: center; max-width: 86vw; pointer-events: none; transition: .25s; z-index: 6; }
 #toast.v { opacity: 1; transform: translate(-50%, 0) scale(1); }
 @media (max-width: 520px) { #tasques { display: none; } .titol small { display: none; } }
+#panell.baix { place-items: end center; background: transparent; padding-bottom: calc(84px + env(safe-area-inset-bottom)); pointer-events: none; } #panell.baix .caixa { pointer-events: auto; }
